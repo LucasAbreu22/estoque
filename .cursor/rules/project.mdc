@@ -1,0 +1,48 @@
+---
+description: Contexto geral e diretrizes obrigatórias do projeto.
+alwaysApply: true
+---
+
+# Projeto
+
+Antes de realizar qualquer alteração, consulte:
+
+- docs/00-overview/system-overview.md
+- docs/04-development/implementation-status.md
+
+# Diretrizes
+
+- Respeite a arquitetura existente.
+- Não crie funcionalidades não previstas sem autorização.
+- Não altere regras de negócio por suposição.
+- Não duplique funcionalidades existentes.
+- Preserve a compatibilidade com os módulos atuais.
+- Consulte a documentação específica antes de implementar.
+- Em caso de divergência entre documentação e código,
+  identifique o conflito antes de tomar decisões.
+
+# Execução
+
+- Analise antes de implementar.
+- Divida funcionalidades grandes em etapas.
+- Não implemente etapas futuras sem autorização.
+- Execute testes pertinentes às alterações.
+- Atualize a documentação após concluir mudanças.
+
+## Requisitos do sistema
+
+A documentação oficial de requisitos está localizada em:
+
+- docs/01-requirements/functional-requirements.md
+- docs/01-requirements/non-functional-requirements.md
+- docs/01-requirements/requirements-pending-decisions.md
+
+Diretrizes:
+
+1. Os identificadores RF e RNF são referências oficiais.
+2. Não altere requisitos sem autorização.
+3. Consulte somente os requisitos relacionados à tarefa atual.
+4. Não considere pendências como regras já aprovadas.
+5. Identifique conflitos entre requisitos, documentação e código.
+6. Ao implementar uma funcionalidade, informe os requisitos atendidos.
+7. Atualize a documentação quando houver mudanças aprovadas.

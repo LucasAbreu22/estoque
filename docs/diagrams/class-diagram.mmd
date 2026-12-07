@@ -1,0 +1,257 @@
+classDiagram
+direction LR
+
+class Usuario {
+    -int id_usuario
+    -string nome
+    -string ponto
+    -string senha
+    -string data_criacao
+    -string data_edicao
+    -bool visibilidade
+    +getIdUsuario() int
+    +setIdUsuario(int id_usuario)
+    +getNome() string
+    +setNome(string nome)
+    +getPonto() string
+    +setPonto(string ponto)
+    +getSenha() string
+    +setSenha(string senha)
+    +getDataCriacao() string
+    +setDataCriacao(string data_criacao)
+    +getDataEdicao() string
+    +setDataEdicao(string data_edicao)
+    +getVisibilidade() bool
+    +setVisibilidade(bool visibilidade)
+    +getUsuarios() array
+    +consultarPonto() string
+    +salvarUsuario(id_usuario) void
+    +excluirUsuario(id_usuario) void
+}
+
+class Log {
+    -int id_log
+    -int id_usuario
+    -int id_registro
+    -string tabela_afetada
+    -string evento
+    -string valor_antigo
+    -string valor_novo
+    -datetime data_evento
+    +setIdLog(int id_log)
+    +getIdLog() int
+    +setIdUsuario(int id_usuario)
+    +getIdUsuario() int
+    +setIdRegistro(int id_registro)
+    +getIdRegistro() int
+    +setTabelaAfetada(string tabela_afetada)
+    +getTabelaAfetada() string
+    +setEvento(string evento)
+    +getEvento() string
+    +setValorAntigo(string valor_antigo)
+    +getValorAntigo() string
+    +setValorNovo(string valor_novo)
+    +getValorNovo() string
+    +setDataEvento(datetime data_evento)
+    +getDataEvento() datetime
+}
+
+class Categoria {
+    -int id_categoria
+    -string nome
+    -bool visibilidade
+    +getIdCategoria() int
+    +setIdCategoria(int id_categoria)
+    +getNome() string
+    +setNome(string nome)
+    +getVisibilidade() bool
+    +setVisibilidade(bool visibilidade)
+    +getCategorias() array
+    +getCategoriaById() Categoria
+}
+
+class Material {
+    -int id_material
+    -Categoria categoria
+    -string descricao
+    -array lotes
+    -int quantidade
+    -string unidade_base
+    -string unidade_compra
+    -string fator_conversao
+    -int quantidade_minima
+    -float custo_unitario
+    -string localizacao
+    -string data_criacao
+    -string data_edicao
+    -bool visibilidade
+    +getIdMaterial(): INT || NULL
+    +setIdMaterial(INT || NULL id_material)
+    +getCategoria(): Categoria || NULL
+    +setCategoria(Categoria || NULL categoria)
+    +getLotes(): array
+    +setLotes(array lotes)
+    +getDescricao(): STRING
+    +setDescricao(STRING descricao)
+    +getQuantidade(): INT
+    +setQuantidade(INT quantidade)
+    +getUnidadeBase(): STRING
+    +setUnidadeBase(STRING unidade_base)
+    +getUnidadeCompra(): STRING
+    +setUnidadeCompra(STRING unidade_compra)
+    +getFatorConversao(): STRING
+    +setFatorConversao(STRING fator_conversao)
+    +getQuantidadeMinima(): INT
+    +setQuantidadeMinima(INT quantidade_minima)
+    +getCustoUnitario(): FLOAT || NULL
+    +setCustoUnitario(FLOAT || NULL custo_unitario)
+    +getLocalizacao(): STRING
+    +setLocalizacao(STRING localizacao)
+    +getDataCricao(): STRING
+    +setDataCricao(STRING data_cricao)
+    +getDataEdicao(): STRING
+    +setDataEdicao(STRING || NULL data_edicao)
+    +getVisibilidade(): BOOL
+    +setVisibilidade(BOOL visibilidade)
+    +getMateriais(INT offset = 0, STRING search = "", INT || NULL fltrCategoria = null, BOOL fltrStatusNormal = false, BOOL fltrStatusAcabando = false, BOOL fltrStatusSemEstoque = false)
+    +contarMateriais(STRING search = "", INT || NULL fltrCategoria = null, BOOL fltrStatusNormal = false, BOOL fltrStatusAcabando = false, BOOL fltrStatusSemEstoque = false)
+    +getMaterialById()
+    +salvarMaterial(): STRING
+    +excluirMaterial(): STRING
+    +getAllMateriais(): Array
+}
+
+class Lote {
+    -int id_lote
+    -int id_material
+    -int lote
+    -string vencimento
+    -int quantidade
+    +getIdLote(): INT || NULL
+    +setIdLote(INT || NULL id_lote)
+    +getIdMaterial(): INT || NULL
+    +setIdMaterial(INT || NULL id_material)
+    +getLote(): INT || NULL
+    +setLote(INT || NULL lote)
+    +getVencimento(): STRING || NULL
+    +setVencimento(STRING || NULL vencimento)
+    +getQuantidade(): INT
+    +setQuantidade(INT quantidade)
+    +getLotesByMaterial()
+    +getLoteById()
+    +salvarLote(): STRING || NULL
+    +atualizarEstoque(): STRING
+    +excluirLote(): STRING
+}
+
+class Movimentacao_estoque {
+    -int id_movimentacao
+    -Usuario usuario
+    -int codigo_sigma
+    -array materiais
+    -string tipo
+    -string ponto_solicitante
+    -string nome_solicitante
+    -datetime data_movimentacao
+    +getIdMovimentacao(): INT
+    +setIdMovimentacao(INT id_movimentacao)
+    +getUsuario(): Usuario || NULL
+    +setUsuario(Usuario || NULL usuario)
+    +getCodigoSigma(): INT || NULL
+    +setCodigoSigma(INT || NULL codigo_sigma)
+    +getMateriais(): array
+    +setMateriais(array materiais)
+    +getTipo(): STRING || NULL
+    +setTipo(STRING || NULL tipo)
+    +getPontoSolicitante(): STRING || NULL
+    +setPontoSolicitante(STRING || NULL ponto_solicitante)
+    +getNomeSolicitante(): STRING || NULL
+    +setNomeSolicitante(STRING || NULL nome_solicitante)
+    +getDataMovimentacao(): STRING || NULL
+    +setDataMovimentacao(STRING || NULL data_movimentacao)
+    +getMovimentacoes(INT offset = 0, STRING dataInicial = "", STRING dataFinal = "", STRING buscarCodSig = "", STRING buscarMaterial = "", STRING buscarPessoa = "", BOOL fltrMovEntrada = false, BOOL fltrMovSaida = false)
+    +contarMovimentacoes(STRING dataInicial = "", STRING dataFinal = "", STRING buscarCodSig = "", STRING buscarMaterial = "", STRING buscarPessoa = "", BOOL fltrMovEntrada = false, BOOL fltrMovSaida = false)
+    +criarMovimentacao()
+    +getMovimentacaoById()
+    +excluirMovimentacao()
+}
+
+class Material_movimentacao {
+    -Material material
+    -int id_movimentacao
+    -Lote lote
+    -int quantidade
+    +getMaterial() Material
+    +setMaterial(Material material)
+    +getIdMovimentacao() int
+    +setIdMovimentacao(int id_movimentacao)
+    +getLote() Lote
+    +setLote(Lote lote)
+    +getQuantidade() int
+    +setQuantidade(int quantidade)
+    +getMateriaisMovimentacao() array
+    +getMovimentacaoById() array
+    +excluirMaterial() string
+}
+
+class Pedido {
+    -int id_pedido
+    -string nome_solicitante
+    -string ponto_solicitante
+    -datetime data_solicitacao
+    -datetime data_conclusao
+    -string status
+    -bool visibilidade
+    +getIdPedido(): INT || NULL
+    +setIdPedido(INT || NULL idPedido)
+    +getNomeSolicitante(): STRING
+    +setNomeSolicitante(STRING nomeSolicitante)
+    +getPontoSolicitante(): STRING
+    +setPontoSolicitante(STRING pontoSolicitante)
+    +getDataSolicitacao(): DATETIME
+    +setDataSolicitacao(DATETIME DataSolicitacao)
+    +getDataConclusao(): DATETIME || NULL
+    +setDataConclusao(DATETIME || NULL dataConclusao)
+    +getStatus(): STRING
+    +setStatus(STRING status)
+    +getVisibilidade(): BOOL
+    +setVisibilidade(BOOL visibilidade)
+    +salvarPedido(): STRING
+    +getMateriaisByMovimentacao(): array
+    +cancelarPedido(): STRING
+}
+
+class Material_pedido {
+    -int id_pedido
+    -int id_material
+    -int quantidade
+    +getIdPedido() int
+    +setIdPedido(int id_pedido)
+    +getMaterial() Material
+    +setMaterial(Material material)
+    +getQuantidade() int
+    +setQuantidade(int quantidade)
+    +salvarMaterialPedido() string
+    +getMateriaisPedido() array
+    +excluirMaterial() string
+}
+
+class Document {
+    +getComprovanteSaida(int id_movimentacao = 0)
+    +gerarRelatorioEstoque()
+    +gerarRelatorioMovimentacao()
+}
+
+Usuario "1" --> "0..*" Log : registra
+Usuario "1" --> "0..*" Movimentacao_estoque : realiza
+Categoria "1" --> "0..*" Material : classifica
+Material "1" --> "0..*" Lote : possui
+Material "1" --> "0..*" Material_movimentacao : referenciado
+Lote "1" --> "0..*" Material_movimentacao : utilizado
+Movimentacao_estoque "1" --> "0..*" Material_movimentacao : contém
+Pedido "1" --> "0..*" Material_pedido : contém
+Material "1" --> "0..*" Material_pedido : solicitado
+
+Document ..> Movimentacao_estoque : utiliza
+Document ..> Material_movimentacao : utiliza
+Document ..> Usuario : utiliza

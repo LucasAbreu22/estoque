@@ -1,0 +1,37 @@
+---
+description: Regras para desenvolvimento e alterações no banco de dados.
+alwaysApply: false
+---
+
+Consulte:
+
+- docs/03-database/data-dictionary.md
+- docs/03-database/entity-relationship.md
+
+Regras:
+
+- Não invente tabelas ou campos.
+- Respeite os relacionamentos documentados.
+- Não altere estruturas existentes sem avaliar impactos.
+- Preserve integridade e consistência dos dados.
+- Utilize migrations quando aplicável.
+
+## Dicionário de dados
+
+Documentação principal:
+
+- docs/03-database/data-dictionary.md
+
+Pendências:
+
+- docs/03-database/database-pending-decisions.md
+
+Diretrizes:
+
+1. Respeite os nomes e tipos documentados.
+2. Não invente tabelas, campos ou relacionamentos.
+3. Consulte a estrutura real do banco quando necessário.
+4. Não resolva pendências por suposição.
+5. Identifique divergências entre banco e documentação.
+6. Avalie impactos em funcionalidades existentes antes de propor alterações.
+7. Atualize o dicionário após alterações estruturais aprovadas.

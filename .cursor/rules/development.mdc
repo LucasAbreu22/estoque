@@ -1,0 +1,20 @@
+---
+description: Procedimentos para implementação de novas funcionalidades.
+alwaysApply: false
+---
+
+Antes de desenvolver:
+
+1. Identifique o módulo envolvido.
+2. Consulte seus requisitos.
+3. Analise a implementação existente.
+4. Identifique dependências.
+5. Apresente um plano de implementação.
+6. Aguarde aprovação quando solicitado.
+
+Após implementar:
+
+1. Execute os testes pertinentes.
+2. Informe os arquivos modificados.
+3. Registre decisões técnicas relevantes.
+4. Atualize o status de desenvolvimento.
