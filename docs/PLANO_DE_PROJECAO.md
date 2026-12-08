@@ -17,7 +17,7 @@ Hoje a identificação do responsável é feita por um **cookie com o número do
 
 - **Autenticação real opcional**: a coluna `usuarios.senha` já existe. Seria
   possível oferecer login com senha (usando `password_hash`/`password_verify`)
-  mantendo o fluxo por ponto como fallback. *(Só implementar se houver requisito.)*
+  mantendo o fluxo por ponto como fallback. _(Só implementar se houver requisito.)_
 - **Sessões no servidor**: migrar do cookie de ponto para `$_SESSION`, evitando
   que o usuário troque o ponto manualmente no navegador.
 - **Perfis de acesso (RBAC)**: adicionar coluna `perfil` (ex.: `ADMIN`, `OPERADOR`)
@@ -32,23 +32,23 @@ Hoje a identificação do responsável é feita por um **cookie com o número do
 O registro de LOGs (`logs_sistema`) passou a funcionar para criação, edição e
 exclusão de materiais e usuários, além de ENTRADA/SAIDA de movimentações.
 
-- ✅ **Tela de auditoria** *(CONCLUÍDO)*: página `/logs` consulta `logs_sistema`
+- ✅ **Tela de auditoria** _(CONCLUÍDO)_: página `/logs` consulta `logs_sistema`
   com filtros por usuário (nome/ponto), tabela, evento e período, com paginação.
-- ✅ **Diff visual** *(CONCLUÍDO)*: exibe `valor_antigo` × `valor_novo` de forma
+- ✅ **Diff visual** _(CONCLUÍDO)_: exibe `valor_antigo` × `valor_novo` de forma
   legível (JSON convertido em pares "campo: valor").
-- **Retenção/arquivamento** *(PENDENTE)*: rotina para arquivar logs antigos e
+- **Retenção/arquivamento** _(PENDENTE)_: rotina para arquivar logs antigos e
   manter a tabela performática.
 
 ## 3. Integridade e Modelagem de Dados
 
-- **`lotes.lote` UNIQUE global**: hoje o número de lote é único em toda a tabela.
+- **`lotes.lote` UNIQUE global** _(CONCLUÍDO)_: hoje o número de lote é único em toda a tabela.
   O mais correto costuma ser `UNIQUE (id_material, lote)`, permitindo o mesmo
   número de lote para materiais diferentes.
-- **Padronizar `data_edicao`**: aplicar `DEFAULT NULL` e atualização consistente
+- **Padronizar `data_edicao`** _(CONCLUÍDO)_: aplicar `DEFAULT NULL` e atualização consistente
   em todas as tabelas (materiais já faz; validar usuários).
 - **Índices**: adicionar índices em colunas muito filtradas (`materiais.descricao`,
   `movimentacoes_estoque.data_movimentacao`).
-- **Tipo do campo `ponto`**: hoje é `varchar(50)` no banco, mas tratado como `INT`
+- **Tipo do campo `ponto`** _(CONCLUÍDO)_: hoje é `varchar(50)` no banco, mas tratado como `INT`
   no model `Usuario`. Padronizar o tipo evita conversões implícitas.
 
 ## 4. Experiência do Usuário (Front-end)
@@ -64,7 +64,7 @@ exclusão de materiais e usuários, além de ENTRADA/SAIDA de movimentações.
 
 - **Alertas de vencimento**: destacar lotes próximos do vencimento e um painel
   "vencendo em 30 dias".
-- **Alertas de estoque mínimo**: notificação (tela/e-mail) quando `saldo < quantidade_minima`.
+- **Alertas de estoque mínimo**: notificação (tela) quando `saldo < quantidade_minima`.
 - **Dashboard**: indicadores de saldo, giro, entradas/saídas no período e custo total.
 - **Exportações**: exportar listagens para Excel/CSV além do PDF já existente.
 - **Inventário/ajuste de estoque**: fluxo específico para correções com justificativa
@@ -87,6 +87,10 @@ exclusão de materiais e usuários, além de ENTRADA/SAIDA de movimentações.
 - **Logs de aplicação** (erros PHP) em arquivo/monitoramento, separados dos logs de auditoria.
 - **Migrations versionadas** para evoluir o schema de forma rastreável.
 
+## 7. Interface
+
+- **Melhorar barra de navegação** para um melhor harmonização e uso com o sistema.
+
 ---
 
 ### Priorização sugerida (curto → longo prazo)
@@ -96,11 +100,13 @@ exclusão de materiais e usuários, além de ENTRADA/SAIDA de movimentações.
 
 Próximas demandas (reordenadas):
 
-1. Alertas de estoque mínimo e vencimento. *(alto valor operacional)*
-2. Perfis de acesso + CSRF/sessão. *(segurança — ver ressalva abaixo)*
-3. Dashboard e exportações. *(gestão)*
-4. Retenção/arquivamento de logs antigos. *(sustentabilidade)*
-5. Refatorações de arquitetura e testes automatizados. *(sustentabilidade)*
+1. Alertas de estoque mínimo e vencimento. _(alto valor operacional)_
+2. Perfis de acesso + CSRF/sessão. _(segurança — ver ressalva abaixo)_
+3. Dashboard e exportações. _(gestão)_
+4. Retenção/arquivamento de logs antigos. _(sustentabilidade)_
+5. Refatorações de arquitetura e testes automatizados. _(sustentabilidade)_
+6. Implementar os requisitos funcionais 08 e 08.
+7. Melhorar a barra de navagação
 
 > Ressalva de contexto: o sistema **não trata dados sensíveis** e **não está
 > exposto à internet** (uso interno). Assim, itens de segurança (login por senha,
